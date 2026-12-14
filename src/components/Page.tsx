@@ -5,7 +5,7 @@ const photoImg = import.meta.env.BASE_URL + 'images/photo-fauzananto.png'
 const digitalBankImg = import.meta.env.BASE_URL + 'images/digital-bank-frontpage.png'
 const spaceTravelImg = import.meta.env.BASE_URL + 'images/space-travel-frontpage.png'
 const pricingComponentImg = import.meta.env.BASE_URL + 'images/pricing-with-toggle.png'
-const ticketGeneratorImg = import.meta.env.BASE_URL + 'images/ticket-generator.png'
+const personalReadingListAppImg = import.meta.env.BASE_URL + 'images/personal-reading-list-app.png'
 
 export default function Page() {
     const {t} = useTranslation()
@@ -38,15 +38,19 @@ export default function Page() {
                         <p className="expertise-time">{t('expertise-time')}</p>
                     </div>
                     <div className="css-expertise tool-expertise">
-                        <h2 className="expertise-name">CSS</h2>
+                        <h2 className="expertise-name">CSS, Tailwind</h2>
                         <p className="expertise-time">{t('expertise-time')}</p>
                     </div>
                     <div className="javascript-expertise tool-expertise">
-                        <h2 className="expertise-name">JavaScript</h2>
+                        <h2 className="expertise-name">Javascript, Typescript</h2>
                         <p className="expertise-time">{t('expertise-time')}</p>
                     </div>
                     <div className="react-expertise tool-expertise">
                         <h2 className="expertise-name">React</h2>
+                        <p className="expertise-time">{t('expertise-time')}</p>
+                    </div>
+                    <div className="next-expertise tool-expertise">
+                        <h2 className="expertise-name">Next.js</h2>
                         <p className="expertise-time">{t('expertise-time')}</p>
                     </div>
                 </div>
@@ -128,17 +132,17 @@ export default function Page() {
                         </div>
                     </div>
                     <div className="projects-container">
-                        <img className="project-img" src={ticketGeneratorImg} alt="ticket generator project screenshot"></img>
-                        <h3 className="project-name">{t('project-ticket')}</h3>
-                        <p className="project-tools">HTML | CSS | React</p>
+                        <img className="project-img" src={personalReadingListAppImg} alt="personal reading list app project screenshot"></img>
+                        <h3 className="project-name">{t('project-reading-list')}</h3>
+                        <p className="project-tools">Next.js | Postgres | Typescript | Tailwind</p>
                         <div className="project-link-container">
                             <a 
-                            href="https://github.com/Nadhir-Fauzananto/conference-ticket-generator" 
+                            href="https://github.com/Nadhir-Fauzananto/personal-reading-list" 
                             className="showcode"
                             target="_blank" 
                             rel="noopener noreferrer">{t('show-code')}</a>
                             <a 
-                            href="https://nadhir-fauzananto.github.io/conference-ticket-generator/" 
+                            href="https://personal-reading-list-app.vercel.app/" 
                             className="livedemo"
                             target="_blank" 
                             rel="noopener noreferrer">{t('live-demo')}</a>
