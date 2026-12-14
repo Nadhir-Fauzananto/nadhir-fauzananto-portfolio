@@ -1,5 +1,6 @@
 import { useTranslation } from "react-i18next"
 import ContactForm from "./ContactForm"
+import React from "react"
 const photoImg = import.meta.env.BASE_URL + 'images/photo-fauzananto.png'
 const digitalBankImg = import.meta.env.BASE_URL + 'images/digital-bank-frontpage.png'
 const spaceTravelImg = import.meta.env.BASE_URL + 'images/space-travel-frontpage.png'
@@ -8,9 +9,14 @@ const ticketGeneratorImg = import.meta.env.BASE_URL + 'images/ticket-generator.p
 
 export default function Page() {
     const {t} = useTranslation()
-    function contactMeLink(e) {
+    function contactMeLink(e: React.MouseEvent<HTMLAnchorElement>) {
         e.preventDefault()
-        document.getElementById("contact-section").scrollIntoView({behavior: 'smooth'})
+        const contactSection = document.getElementById("contact-section")
+        if (contactSection === null) {
+            throw new Error('Element of the id "contact-section does not exist. Check the index.html file."')
+        } else {
+            contactSection.scrollIntoView({behavior: 'smooth'})
+        }
     }
 
     return (
@@ -143,6 +149,7 @@ export default function Page() {
             <section className="contact-section" id="contact-section">
                 <div className="contact-text-container">
                     <h2>{t('contact')}</h2>
+                    <p className="disclaimer-contact">{t('disclaimer-contact')}</p>
                     <p>{t('outro')}</p>
                 </div>
                 <ContactForm />

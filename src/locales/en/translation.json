@@ -1,7 +1,8 @@
 {
     "greeting": "Nice to meet you! I'm ",
     "intro": "Based in Germany, I'm a front-end developer passionate about building accessible web apps that users love.",
-    "contact": "Contact Me",
+    "contact": "Contact Me ",
+    "disclaimer-contact": "(This project is frontend only. Please send the message to nadhir.fauzananto@gmail.com instead.)",
     "expertise-time": "1 Year Experience",
     "frontend-development-certificate-name":"Frontend Development",
     "frontend-development-certificate-org": "by Scrimba on Coursera",
@@ -23,7 +24,7 @@
     "email-validation-error": "A valid email address is required.",
     "message-validation-error": "Message cannot be empty.",
 
-    "message-sent": "Message Sent!",
+    "message-sent": "This is only a portfolio project. Please sent the message to nadhir.fauzananto@gmail.com instead.",
     "message-error": "Message cannot be sent because of the errors below.",
     "placeholder-name": "NAME",
     "placeholder-email": "EMAIL",

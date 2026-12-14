@@ -2,6 +2,7 @@
     "greeting": "Senang bertemu dengan anda! Saya ",
     "intro": "Berbasis di Jerman, saya adalah developer front-end yang tertarik dalam membuat aplikasi web yang mudah digunakan dan disukai pengguna.",
     "contact": "Kontak saya",
+    "disclaimer-contact": "(Proyek ini hanyalah proyek frontend. Silakan kirim pesan anda ke nadhir.fauzananto@gmail.com.)",
     "expertise-time": "1 Tahun Pengalaman",
     "frontend-development-certificate-name":"Frontend Development",
     "frontend-development-certificate-org": "oleh Scrimba di Coursera",
@@ -23,7 +24,7 @@
     "email-validation-error": "Alamat email yang benar harus diisi.",
     "message-validation-error": "Pesan tidak bisa kosong.",
     
-    "message-sent": "Pesan Terkirim!",
+    "message-sent": "Proyek ini hanyalah proyek portofolio. Silakan kirim pesan anda ke nadhir.fauzananto@gmail.com.",
     "message-error": "Pesan tidak dapat terkirim karena ada kesalahan di dalam formulir.",
     "placeholder-name": "NAMA",
     "placeholder-email": "EMAIL",

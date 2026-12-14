@@ -1,9 +1,9 @@
 import { Route, Routes, HashRouter} from 'react-router-dom'
 import { useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
-import Header from './components/Header.jsx'
-import Page from './components/Page.jsx'
-import Footer from './components/Footer.jsx'
+import Header from './components/Header.tsx'
+import Page from './components/Page.tsx'
+import Footer from './components/Footer.tsx'
 
 export default function App() {
   const {i18n} = useTranslation()

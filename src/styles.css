@@ -381,6 +381,11 @@ main {
     gap: 1rem;
 }
 
+.contact-text-container > .disclaimer-contact {
+    color: red;
+    font-size: 0.8rem;
+}
+
 .contact-text-container::before {
     opacity: 0.25;
     position: absolute;

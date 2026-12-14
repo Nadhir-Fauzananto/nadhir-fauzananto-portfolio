@@ -27,11 +27,14 @@ export default function Header() {
                     <img className="frontend-mentor-icon icon" src={frontendMentorIcon} alt="to frontend mentor profile"></img>
                 </a>
                 <div className="language-selector-container">
-                    <button className="language-selector-btn" 
-                    onClick={() => setIsOpen(!isOpen)}
-                    onKeyDown={(e) => { 
-                        if (e.key === 'Escape') setIsOpen(false)
-                        }}>
+                    <button 
+                        className="language-selector-btn" 
+                        onClick={() => setIsOpen(!isOpen)}
+                        onKeyDown={(e) => { 
+                            if (e.key === 'Escape') setIsOpen(false)
+                            }}
+                        aria-expanded={isOpen}
+                    >
                         <img className="language-selector-icon" src={languageIcon} alt="language selector icon"></img>
                         <span className="sr-only">select language</span>
                     </button>

@@ -4,18 +4,26 @@ import { useTranslation } from "react-i18next"
 export default function ContactForm() {
     const {t} = useTranslation()    
 
-    const [formData, setFormData] = React.useState({
-        fullName: '',
-        email: '',
-        message: ''
-    })
+    interface ContactFormData {
+        fullName: string
+        email: string
+        message: string
+    }
 
-    const [error, setError] = React.useState({})
-    const [submitStatus, setSubmitStatus] = React.useState('')
-    const [isFormValid, setIsFormValid] = React.useState(false)
+    type FormField = keyof ContactFormData
+    type FormErrors = Partial<Record<FormField, string>>
+
+    const [formData, setFormData] = React.useState<ContactFormData>({
+        fullName: "",
+        email: "",
+        message: ""
+    })
+    const [error, setError] = React.useState<FormErrors>({})
+    const [submitStatus, setSubmitStatus] = React.useState<string>('')
+    const [isFormValid, setIsFormValid] = React.useState<boolean>(false)
 
     function validateForm() {
-        const errors={}
+        const errors: FormErrors = {}
 
         if (formData.fullName.trim().length < 1) {
             errors.fullName = t('name-validation-error')
@@ -30,9 +38,13 @@ export default function ContactForm() {
         return errors
     }
 
-    function handleInputChange(e) {
+    function handleInputChange(e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) {
         const {name, value} = e.target
         
+        if (name !== "fullName" && name !== "email" && name !== "message") {
+            return
+        }
+
         setFormData(prevData => ({...prevData, [name]: value}))
         
         if (error[name]) {
@@ -40,7 +52,7 @@ export default function ContactForm() {
         }
     }
 
-    function handleSubmit(e) {
+    function handleSubmit(e: React.SubmitEvent<HTMLFormElement>) {
         e.preventDefault()
         const error = validateForm()
 
@@ -66,7 +78,7 @@ export default function ContactForm() {
 
     return (
         <div className="contact-form-container">
-            <div className="contact-message-container">
+            <div className="contact-message-container" role="status">
                 {submitStatus ==='success' ? <p className="message-sent-success">{t('message-sent')}</p> : 
                 submitStatus === 'error' ? <p>{t('message-error')}</p> : null}
             </div>
@@ -75,48 +87,54 @@ export default function ContactForm() {
                 <div className="input-container">
                     <label htmlFor="name" className="sr-only">Name</label>
                     <input 
-                    className="input"
-                    type="text" 
-                    placeholder={t('placeholder-name')} 
-                    id="name"
-                    name="fullName"
-                    value={formData.fullName}
-                    onChange={handleInputChange}
-                    aria-describedby="name-error-message"></input>
+                        className="input"
+                        type="text" 
+                        placeholder={t('placeholder-name')} 
+                        id="name"
+                        name="fullName"
+                        value={formData.fullName}
+                        onChange={handleInputChange}
+                        aria-describedby={error.fullName ? "name-error-message" : ""}
+                        aria-invalid={Boolean(error.fullName)}
+                    />
                     {error.fullName ? <p className="error-message" id="name-error-message">{error.fullName}</p> : null}
                 </div>
 
                 <div className="input-container">
                     <label htmlFor="email" className="sr-only">Email</label>
                     <input 
-                    className="input"
-                    type="email" 
-                    placeholder={t('placeholder-email')} 
-                    id="email"
-                    name="email"
-                    value={formData.email}
-                    onChange={handleInputChange}
-                    aria-describedby="email-error-message"></input>
+                        className="input"
+                        type="email" 
+                        placeholder={t('placeholder-email')} 
+                        id="email"
+                        name="email"
+                        value={formData.email}
+                        onChange={handleInputChange}
+                        aria-describedby={error.email ? "email-error-message" : ""}
+                        aria-invalid={Boolean(error.email)}
+                    />
                     {error.email ? <p className="error-message" id="email-error-message">{error.email}</p> : null}
                 </div>
 
                 <div className="input-container">
                     <label htmlFor="message" className="sr-only">Message</label>
                     <textarea 
-                    className="text-input"
-                    placeholder={t('placeholder-message')} 
-                    id="message"
-                    name="message"
-                    value={formData.message}
-                    onChange={handleInputChange}
-                    aria-describedby="message-error-message"></textarea>
+                        className="text-input"
+                        placeholder={t('placeholder-message')} 
+                        id="message"
+                        name="message"
+                        value={formData.message}
+                        onChange={handleInputChange}
+                        aria-describedby={error.message ? "message-error-message" : ""}
+                        aria-invalid={Boolean(error.message)}
+                    />
                     {error.message ? <p className="error-message" id="message-error-message">{error.message}</p> : null}
                 </div>
 
                 <div className="submit-btn-container">
                     <button
-                    type="submit"
-                    className="submit-btn"
+                        type="submit"
+                        className="submit-btn"
                     >{t('submit-button')}</button>
                 </div>
 
