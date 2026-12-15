@@ -75,6 +75,16 @@ export default function Page() {
                         target="_blank" 
                         rel="noopener noreferrer">{t('view-certificate')}</a>
                     </div>
+                    <div className="certificate">
+                        <h2>{t('fullstack-certificate-name')}</h2>
+                        <p>{t('fullstack-certificate-org')}</p>
+                        <p>{t('fullstack-certificate-date')}</p>
+                        <a 
+                        className="certificate-link"
+                        href="https://www.coursera.org/account/accomplishments/specialization/OQ64E4C5BG0E"
+                        target="_blank" 
+                        rel="noopener noreferrer">{t('view-certificate')}</a>
+                    </div>
                 </div>
             </section>
             <section className="projects-section">
